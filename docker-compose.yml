@@ -1,0 +1,20 @@
+#This will test that the two images work together before going to the Kubernetes
+#docker compose up --build
+
+services:
+  product-service:
+    build: ./product
+    image: kartops-product-service:local
+    ports:
+      - "8081:8081"
+
+  order-service:
+    build: ./order
+    image: kartops-order-service:local
+    ports:
+      - "8082:8082"
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:8081/kartops
+
+    depends_on:
+      - product-service
