@@ -3,8 +3,8 @@
 test-runner:
   tags: [local]
   script:
-    -echo "Runner picked up this job $(hostname)"
-    -whoami
-    -docker --version
-    -mvn -v
-    -java --version
+    - echo "Runner picked up this job $(hostname)"
+    - whoami
+    - docker --version
+    - mvn -v
+    - java --version
