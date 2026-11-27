@@ -1,0 +1,9 @@
+#This CI is only for testing
+
+test-runner:
+  script:
+    -echo "Runner picked up this job"
+    -whoami
+    -docker --version
+    -mvn -v
+    -java --version
