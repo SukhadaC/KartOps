@@ -1,8 +1,9 @@
 #This CI is only for testing
 
 test-runner:
+  tags: [local]
   script:
-    -echo "Runner picked up this job"
+    -echo "Runner picked up this job $(hostname)"
     -whoami
     -docker --version
     -mvn -v
