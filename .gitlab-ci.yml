@@ -96,12 +96,12 @@ variables:
   #===============================================================================
 
 
-  .order-rules:
+.order-rules:
     rules:
       - changes:
           - order/**/*
           - .gitlab-ci.yml
-  .order-push-rules:
+.order-push-rules:
     rules:
       - if: CI_COMMIT_BRANCH=="$CI_DEFAULT_BRANCH"
         changes:
