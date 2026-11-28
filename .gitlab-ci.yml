@@ -1,0 +1,170 @@
+# Kartops CI/CD pipeline
+#Runs on the local runner tag:[local] (WSL)
+#Each service has its own chain of jobs, and
+
+
+workflow:
+  rules:
+    - if: CI_PIPELINE_SOURCE=="merge_request_event"
+    - if: CI_COMMIT_BRANCH && CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: CI_COMMIT_BRANCH
+
+
+stages:
+  - test
+  - build
+  - scan
+  - push
+default:
+  tags:
+    - local
+    -
+variables:
+
+  #Keep the repo inside the project DIR so gitlab can cache it
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS:  "-B --no-transfer-progress"
+  IMAGE: "$CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHORT_SHA" #Giving Image a commit tag instead of latest
+
+  TRIVY_IMAGE: "aquasec/trivy:latest"
+
+
+#============================================================================
+  # RESULABE TEMPLATES
+
+#================================================================================
+
+.test:
+  stage: test
+  cache:
+    key: "maven -$SERVICE"
+    paths:
+      - .m2/repository
+  script:
+    - cd $SERVICE
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit: "$SERVICE/target/surefire-reports/TEST-*.xml"
+
+.build:
+  stage: build
+  script:
+    - docker build --pull --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" -t "$IMAGE" "./$SERVICE"
+
+.scan:
+  stage: scan
+  script:
+    - mkdir -p "$HOME/.cache/trivy"
+    - >
+      docker run --rm 
+      -v /var/run/docker.sock:/var/run/docker.sock
+      -v "$HOME/.cache/trivy:/root/.cache/"
+      "$TRIVY_IMAGE" image
+      --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress "$IMAGE"
+
+.push:
+  stage: push
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "CI_REGISTRY_USER" -- password-stdin "$CI_REGISTRY"
+    - docker push "$IMAGE"
+  after_script:
+    - docker logout "CI_REGISTRY"
+
+
+
+#=======================================================================================
+#                    PRODUCT SERVICE RULEs
+#===============================================================================
+
+.product-rules:
+  rules:
+    - changes:
+        - product/**/*
+        - .gitlab-ci.yml
+.product-push-rules:
+  rules:
+    - if: CI_COMMIT_BRANCH=="$CI_DEFAULT_BRANCH"
+      changes:
+        - product/**/*
+        - .gitlab-ci.yml
+
+  #=======================================================================================
+  #                    ORDER SERVICE RULEs
+  #===============================================================================
+
+
+  .order-rules:
+    rules:
+      - changes:
+          - order/**/*
+          - .gitlab-ci.yml
+  .order-push-rules:
+    rules:
+      - if: CI_COMMIT_BRANCH=="$CI_DEFAULT_BRANCH"
+        changes:
+          - order/**/*
+          - .gitlab-ci.yml
+
+
+#=======================================================================================
+#                    PRODUCT SERVICE
+#===============================================================================
+
+
+test-product:
+  extends: [.test, .product-rules]
+  variables:
+    SERVICE: product
+
+build-product:
+  extends: [.build, .product-rules]
+  variables:
+    SERVICE: product
+  needs: [test-product]
+
+scan-product:
+  extends: [.scan, .product-rules]
+  variables:
+    SERVICE: product
+  needs: [build-product]
+
+push-product:
+  extends: [.push, .product-push-rules]
+  variables:
+    SERVICE: product
+  needs: [scan-product]
+
+    #=======================================================================================
+    #                    ORDER SERVICE
+    #===============================================================================
+
+test-order:
+  extends: [.test, .order-rules]
+  variables:
+    SERVICE: order
+
+build-order:
+  extends: [.build, .order-rules]
+  variables:
+    SERVICE: order
+  needs: [test-order]
+
+scan-order:
+  extends: [.scan, .order-rules]
+  variables:
+    SERVICE: order
+  needs: [build-order]
+
+push-order:
+  extends: [.push, .order-push-rules]
+  variables:
+    SERVICE: order
+  needs: [scan-order]
+
+
+
+
+
