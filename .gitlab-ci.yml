@@ -19,7 +19,7 @@ stages:
 default:
   tags:
     - local
-    -
+
 variables:
 
   #Keep the repo inside the project DIR so gitlab can cache it
