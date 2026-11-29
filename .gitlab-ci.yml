@@ -1,7 +1,5 @@
 # Kartops CI/CD pipeline
-#Runs on the local runner tag:[local] (WSL)
-#Each service has its own chain of jobs, and
-
+# Runs on the local runner tag:[local] (WSL)
 
 workflow:
   rules:
@@ -10,39 +8,35 @@ workflow:
       when: never
     - if: $CI_COMMIT_BRANCH
 
-
 stages:
   - test
   - build
   - scan
   - push
+
 default:
   tags:
     - local
 
 variables:
-
-  #Keep the repo inside the project DIR so gitlab can cache it
+  # Keep the repo inside the project DIR so GitLab can cache it
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
-  MAVEN_CLI_OPTS:  "-B --no-transfer-progress"
-  IMAGE: "$CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHORT_SHA" #Giving Image a commit tag instead of latest
-
+  MAVEN_CLI_OPTS: "-B --no-transfer-progress"
+  IMAGE: "$CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHORT_SHA"
   TRIVY_IMAGE: "aquasec/trivy:latest"
 
-
 #============================================================================
-  # RESULABE TEMPLATES
-
-#================================================================================
+# REUSABLE TEMPLATES
+#============================================================================
 
 .test:
   stage: test
   cache:
-    key: "maven -$SERVICE"
+    key: "maven-$SERVICE"
     paths:
       - .m2/repository
   script:
-    - cd $SERVICE
+    - cd "$SERVICE"
     - mvn $MAVEN_CLI_OPTS test
   artifacts:
     when: always
@@ -59,7 +53,7 @@ variables:
   script:
     - mkdir -p "$HOME/.cache/trivy"
     - >
-      docker run --rm 
+      docker run --rm
       -v /var/run/docker.sock:/var/run/docker.sock
       -v "$HOME/.cache/trivy:/root/.cache/"
       "$TRIVY_IMAGE" image
@@ -68,51 +62,48 @@ variables:
 .push:
   stage: push
   script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "CI_REGISTRY_USER" -- password-stdin "$CI_REGISTRY"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - docker push "$IMAGE"
   after_script:
-    - docker logout "CI_REGISTRY"
+    - docker logout "$CI_REGISTRY"
 
-
-
-#=======================================================================================
-#                    PRODUCT SERVICE RULEs
-#===============================================================================
+#============================================================================
+# PRODUCT SERVICE RULES
+#============================================================================
 
 .product-rules:
   rules:
     - changes:
         - product/**/*
         - .gitlab-ci.yml
+
 .product-push-rules:
   rules:
-    - if: CI_COMMIT_BRANCH=="$CI_DEFAULT_BRANCH"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       changes:
         - product/**/*
         - .gitlab-ci.yml
 
-  #=======================================================================================
-  #                    ORDER SERVICE RULEs
-  #===============================================================================
-
+#============================================================================
+# ORDER SERVICE RULES
+#============================================================================
 
 .order-rules:
-    rules:
-      - changes:
-          - order/**/*
-          - .gitlab-ci.yml
+  rules:
+    - changes:
+        - order/**/*
+        - .gitlab-ci.yml
+
 .order-push-rules:
-    rules:
-      - if: CI_COMMIT_BRANCH=="$CI_DEFAULT_BRANCH"
-        changes:
-          - order/**/*
-          - .gitlab-ci.yml
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - order/**/*
+        - .gitlab-ci.yml
 
-
-#=======================================================================================
-#                    PRODUCT SERVICE
-#===============================================================================
-
+#============================================================================
+# PRODUCT SERVICE
+#============================================================================
 
 test-product:
   extends: [.test, .product-rules]
@@ -137,9 +128,9 @@ push-product:
     SERVICE: product
   needs: [scan-product]
 
-    #=======================================================================================
-    #                    ORDER SERVICE
-    #===============================================================================
+#============================================================================
+# ORDER SERVICE
+#============================================================================
 
 test-order:
   extends: [.test, .order-rules]
@@ -163,8 +154,3 @@ push-order:
   variables:
     SERVICE: order
   needs: [scan-order]
-
-
-
-
-
