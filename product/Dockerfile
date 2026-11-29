@@ -1,3 +1,6 @@
+
+#This is the dockerfile Im adding here to check 'push' job in the pipeline
+
 #Stage 1: Build
 
 FROM maven:3.9-eclipse-temurin-17 AS build
