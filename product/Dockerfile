@@ -1,5 +1,5 @@
 
-#This is the dockerfile Im adding here to check 'push' job in the pipeline
+#This is the dockerfile
 
 #Stage 1: Build
 
