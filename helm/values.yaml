@@ -1,0 +1,32 @@
+product:
+  replicaCount: 2
+
+  image:
+    repository: registry.gitlab.com/sukhadac/kartops/product
+    tag: "43a06192"
+    pullPolicy: IfNotPresent
+
+
+  service:
+    type: ClusterIP
+    port: 8081
+
+
+
+order:
+  replicaCount: 2
+
+  image:
+    repository: registry.gitlab.com/sukhadac/kartops/order
+    tag: "43a06192"
+    pullPolicy: IfNotPresent
+
+
+
+
+  service:
+    type: ClusterIP
+    port: 8082
+
+
+imagePullSecrets: []
