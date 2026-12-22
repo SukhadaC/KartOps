@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service
+  labels:
+    {{- include "kartops.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.product.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "kartops.productSelectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "kartops.productSelectorLabels" . | nindent 8 }}
+    spec:
+      {{- if .Values.product.imagePullSecretName }}
+      imagePullSecrets:
+        - name: {{ .Values.product.imagePullSecretName }}
+      {{- end }}
+      containers:
+        - name: product-service
+          image: "{{ .Values.product.image.repository }}:{{ .Values.product.image.tag }}"
+          imagePullPolicy: {{ .Values.product.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8081
+          {{- if .Values.product.probes.readiness.enabled }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.product.probes.readiness.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.product.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.product.probes.readiness.periodSeconds }}
+          {{- end }}
+          {{- if .Values.product.probes.liveness.enabled }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.product.probes.liveness.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.product.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.product.probes.liveness.periodSeconds }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.product.resources | nindent 12 }}

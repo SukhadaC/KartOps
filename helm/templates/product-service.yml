@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-service
+  labels:
+    {{ include "kartops.labels" . | nindent 4}}
+
+spec:
+  type: {{ .Values.product.service.type }}
+
+  selector:
+    {{ include "kartops.productSelectorLabels" . | nindent 6}}
+
+  ports:
+    - port: {{ .Values.product.service.port }}
+      targetPort: 8081
+      protocol: TCP
