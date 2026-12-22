@@ -1,0 +1,25 @@
+product:
+  replicaCount: 1
+  image:
+    pullPolicy: Always
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+
+order:
+  replicaCount: 1
+  image:
+    pullPolicy: Always
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi

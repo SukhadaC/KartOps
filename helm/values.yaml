@@ -3,7 +3,7 @@ product:
 
   image:
     repository: registry.gitlab.com/sukhadac/kartops/product
-    tag: "43a06192"
+    tag: ""
     pullPolicy: IfNotPresent
 
 
@@ -11,14 +11,33 @@ product:
     type: ClusterIP
     port: 8081
 
+  probes:
+    readiness:
+      enabled: true
+      path: actuator/health
+      initialDelaySeconds: 25
+      periodSeconds: 5
 
+    liveness:
+      enabled: true
+      path: actuator/health
+      initialDelaySeconds: 25
+      periodSeconds: 5
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
 
 order:
   replicaCount: 2
 
   image:
     repository: registry.gitlab.com/sukhadac/kartops/order
-    tag: "43a06192"
+    tag: ""
     pullPolicy: IfNotPresent
 
 
@@ -28,5 +47,50 @@ order:
     type: ClusterIP
     port: 8082
 
+  probes:
+    readiness:
+      enabled: true
+      path: /actuator/health
+      initialDelaySeconds: 25
+      periodSeconds: 15
 
+
+    liveness:
+      enabled: true
+      path: /actuator/health
+      initialDelaySeconds: 25
+      periodSeconds: 15
+
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
 imagePullSecrets: []
+
+ingress:
+  enabled: true
+
+  className: nginx
+  annotations: {}
+
+  hosts:
+    - host: kartops.local
+      paths:
+        - path: /kartops/products
+          pathType: Prefix
+          service: product-service
+          port: 8081
+
+        - path: /kartops/orders
+          pathType: Prefix
+          service: order-service
+          port: 8082
+
+
+
+
+
