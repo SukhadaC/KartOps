@@ -139,7 +139,7 @@ jobs:
           docker build --pull \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             -t "$IMAGE_NAME:$IMAGE_TAG" \
-            ./product-service
+            ./product
 
       - name: Scan Product image with Trivy
         run: |
@@ -193,7 +193,7 @@ jobs:
           docker build --pull \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             -t "$IMAGE_NAME:$IMAGE_TAG" \
-            ./order-service
+            ./order
 
       - name: Scan Order image with Trivy
         run: |
