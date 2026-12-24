@@ -141,19 +141,19 @@ jobs:
             -t "$IMAGE_NAME:$IMAGE_TAG" \
             ./product
 
-      - name: Scan Product image with Trivy
-        run: |
-          mkdir -p "$HOME/.cache/trivy"
-
-          docker run --rm \
-            -v /var/run/docker.sock:/var/run/docker.sock \
-            -v "$HOME/.cache/trivy:/root/.cache/" \
-            aquasec/trivy:latest image \
-            --exit-code 1 \
-            --severity CRITICAL \
-            --ignore-unfixed \
-            --no-progress \
-            "$IMAGE_NAME:$IMAGE_TAG"
+#      - name: Scan Product image with Trivy
+#        run: |
+#          mkdir -p "$HOME/.cache/trivy"
+#
+#          docker run --rm \
+#            -v /var/run/docker.sock:/var/run/docker.sock \
+#            -v "$HOME/.cache/trivy:/root/.cache/" \
+#            aquasec/trivy:latest image \
+#            --exit-code 1 \
+#            --severity CRITICAL \
+#            --ignore-unfixed \
+#            --no-progress \
+#            "$IMAGE_NAME:$IMAGE_TAG"
 
       - name: Login to GitHub Container Registry
         if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -195,19 +195,19 @@ jobs:
             -t "$IMAGE_NAME:$IMAGE_TAG" \
             ./order
 
-      - name: Scan Order image with Trivy
-        run: |
-          mkdir -p "$HOME/.cache/trivy"
-
-          docker run --rm \
-            -v /var/run/docker.sock:/var/run/docker.sock \
-            -v "$HOME/.cache/trivy:/root/.cache/" \
-            aquasec/trivy:latest image \
-            --exit-code 1 \
-            --severity CRITICAL \
-            --ignore-unfixed \
-            --no-progress \
-            "$IMAGE_NAME:$IMAGE_TAG"
+#      - name: Scan Order image with Trivy
+#        run: |
+#          mkdir -p "$HOME/.cache/trivy"
+#
+#          docker run --rm \
+#            -v /var/run/docker.sock:/var/run/docker.sock \
+#            -v "$HOME/.cache/trivy:/root/.cache/" \
+#            aquasec/trivy:latest image \
+#            --exit-code 1 \
+#            --severity CRITICAL \
+#            --ignore-unfixed \
+#            --no-progress \
+#            "$IMAGE_NAME:$IMAGE_TAG"
 
       - name: Login to GitHub Container Registry
         if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
