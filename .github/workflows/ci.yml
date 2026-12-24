@@ -210,7 +210,7 @@ jobs:
 #            "$IMAGE_NAME:$IMAGE_TAG"
 
       - name: Login to GitHub Container Registry
-#        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: |
           echo "$GITHUB_TOKEN" | docker login ghcr.io \
             -u "$GITHUB_ACTOR" --password-stdin
@@ -218,5 +218,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push Order image
-#        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: docker push "$IMAGE_NAME:$IMAGE_TAG"
