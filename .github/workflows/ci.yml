@@ -70,7 +70,7 @@ jobs:
           cache-dependency-path: '**/pom.xml'
 
       - name: Run Product Service tests
-        run: mvn -B --no-transfer-progress -f product-service/pom.xml test
+        run: mvn -B --no-transfer-progress -f product/pom.xml test
 
       - name: Upload Product test reports
         if: always()
@@ -103,7 +103,7 @@ jobs:
           cache-dependency-path: '**/pom.xml'
 
       - name: Run Order Service tests
-        run: mvn -B --no-transfer-progress -f order-service/pom.xml test
+        run: mvn -B --no-transfer-progress -f order/pom.xml test
 
       - name: Upload Order test reports
         if: always()
