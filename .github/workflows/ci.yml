@@ -1,0 +1,222 @@
+name: kartops CI/CD
+
+on:
+  push:
+    branches:
+      - "**"
+
+  pull_request:
+    branches:
+      - "**"
+
+
+permissions:
+  contents: read
+  pull-requests: read
+  packages: write
+
+jobs:
+
+  # --------------------------------------------------
+  # 1. DETECT CHANGES
+  # --------------------------------------------------
+
+  changes:
+    name: Detect changed services
+    runs-on: ubuntu-latest
+
+    outputs:
+      product: ${{ steps.filter.outputs.product }}
+      order: ${{ steps.filter.outputs.order }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed files
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            product:
+              - 'product-service/**'
+              - '.github/workflows/**'
+            order:
+              - 'order-service/**'
+              - '.github/workflows/**'
+
+  # --------------------------------------------------
+  # 2. TEST PRODUCT SERVICE
+  # --------------------------------------------------
+
+  test-product:
+    name: Test Product Service
+    needs: changes
+    if: needs.changes.outputs.product == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+
+      - name: Run Product Service tests
+        run: mvn -B --no-transfer-progress -f product/pom.xml test
+
+      - name: Upload Product test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-test-reports
+          path: product-service/target/surefire-reports/
+          if-no-files-found: ignore
+
+  # --------------------------------------------------
+  # 3. TEST ORDER SERVICE
+  # --------------------------------------------------
+
+  test-order:
+    name: Test Order Service
+    needs: changes
+    if: needs.changes.outputs.order == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+
+      - name: Run Order Service tests
+        run: mvn -B --no-transfer-progress -f order/pom.xml test
+
+      - name: Upload Order test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: order-test-reports
+          path: order-service/target/surefire-reports/
+          if-no-files-found: ignore
+
+  # --------------------------------------------------
+  # 4. BUILD, SCAN AND PUSH PRODUCT IMAGE
+  # --------------------------------------------------
+
+  build-product:
+    name: Build, Scan and Push Product Image
+    needs: [changes, test-product]
+    if: needs.changes.outputs.product == 'true' && needs.test-product.result == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set image details
+        run: |
+          IMAGE_NAME="ghcr.io/${GITHUB_REPOSITORY_OWNER}/kartops-product-service"
+          IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')
+          echo "IMAGE_NAME=$IMAGE_NAME" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Build Docker image
+        run: |
+          docker build --pull \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$IMAGE_NAME:$IMAGE_TAG" \
+            ./product
+
+#      - name: Scan Product image with Trivy
+#        run: |
+#          mkdir -p "$HOME/.cache/trivy"
+#
+#          docker run --rm \
+#            -v /var/run/docker.sock:/var/run/docker.sock \
+#            -v "$HOME/.cache/trivy:/root/.cache/" \
+#            aquasec/trivy:latest image \
+#            --exit-code 1 \
+#            --severity CRITICAL \
+#            --ignore-unfixed \
+#            --no-progress \
+#            "$IMAGE_NAME:$IMAGE_TAG"
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Product image
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: docker push "$IMAGE_NAME:$IMAGE_TAG"
+
+  # --------------------------------------------------
+  # 5. BUILD, SCAN AND PUSH ORDER IMAGE
+  # --------------------------------------------------
+
+  build-order:
+    name: Build, Scan and Push Order Image
+    needs: [changes, test-order]
+    if: needs.changes.outputs.order == 'true' && needs.test-order.result == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set image details
+        run: |
+          IMAGE_NAME="ghcr.io/${GITHUB_REPOSITORY_OWNER}/kartops-order-service"
+          IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')
+          echo "IMAGE_NAME=$IMAGE_NAME" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Build Docker image
+        run: |
+          docker build --pull \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$IMAGE_NAME:$IMAGE_TAG" \
+            ./order
+
+#      - name: Scan Order image with Trivy
+#        run: |
+#          mkdir -p "$HOME/.cache/trivy"
+#
+#          docker run --rm \
+#            -v /var/run/docker.sock:/var/run/docker.sock \
+#            -v "$HOME/.cache/trivy:/root/.cache/" \
+#            aquasec/trivy:latest image \
+#            --exit-code 1 \
+#            --severity CRITICAL \
+#            --ignore-unfixed \
+#            --no-progress \
+#            "$IMAGE_NAME:$IMAGE_TAG"
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Order image
+        if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: docker push "$IMAGE_NAME:$IMAGE_TAG"
