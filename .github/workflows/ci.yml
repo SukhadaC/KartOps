@@ -41,10 +41,10 @@ jobs:
         with:
           filters: |
             product:
-              - 'product-service/**'
+              - 'product/**'
               - '.github/workflows/**'
             order:
-              - 'order-service/**'
+              - 'order/**'
               - '.github/workflows/**'
 
   # --------------------------------------------------
@@ -183,7 +183,7 @@ jobs:
 
       - name: Set image details
         run: |
-          IMAGE_NAME="ghcr.io/${GITHUB_REPOSITORY_OWNER}/kartops-order-service"
+          IMAGE_NAME="ghcr.io/${GITHUB_REPOSITORY%%/*}/kartops-order-service"
           IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')
           echo "IMAGE_NAME=$IMAGE_NAME" >> "$GITHUB_ENV"
           echo "IMAGE_TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
