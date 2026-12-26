@@ -44,7 +44,7 @@ jobs:
 
       - name: Validate Helm Chart
         run: |
-          helm lint ./kartops -f ${{ inputs.values_file }}
+          helm lint ./helm -f ${{ inputs.values_file }}
 
       - name: Deploy Kartops
 
