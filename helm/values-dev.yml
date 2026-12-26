@@ -36,4 +36,4 @@ ingress:
       - path: /kartops/orders
         pathType: Prefix
         service: order-service
-      port: 8082
+        port: 8082
