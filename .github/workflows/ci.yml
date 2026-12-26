@@ -244,7 +244,7 @@ jobs:
       needs.build-product.result == 'success' &&
       needs.build-order.result == 'success' 
 
-    uses: .github/workflows/commonDeployment.yml
+    uses: ./.github/workflows/commonDeployment.yml
 
     with:
       environment: kartops-dev
