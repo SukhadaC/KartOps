@@ -23,7 +23,7 @@ jobs:
 
   changes:
     name: Detect changed services
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     outputs:
       product: ${{ steps.filter.outputs.product }}
@@ -55,7 +55,7 @@ jobs:
     name: Test Product Service
     needs: changes
     if: needs.changes.outputs.product == 'true'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
@@ -88,7 +88,7 @@ jobs:
     name: Test Order Service
     needs: changes
     if: needs.changes.outputs.order == 'true'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
@@ -121,7 +121,7 @@ jobs:
     name: Build, Scan and Push Product Image
     needs: [changes, test-product]
     if: needs.changes.outputs.product == 'true' && needs.test-product.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
@@ -175,7 +175,7 @@ jobs:
     name: Build, Scan and Push Order Image
     needs: [changes, test-order]
     if: needs.changes.outputs.order == 'true' && needs.test-order.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
