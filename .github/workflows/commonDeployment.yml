@@ -61,10 +61,10 @@ jobs:
           --namespace "$NAMESPACE" \
           --create-namespace \
           -f "$VALUES_FILE" \
-          --set string product.image.tag="$SHORT_SHA" \
-          --set string order.image.tag="$SHORT_SHA" \
-          -- atomic \
-          -- wait \
+          --set-string product.image.tag="$SHORT_SHA" \
+          --set-string order.image.tag="$SHORT_SHA" \
+          --atomic \
+          --wait \
           --timeout 5m
           
 
