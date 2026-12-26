@@ -23,3 +23,16 @@ order:
       limits:
         cpu: 300m
         memory: 256Mi
+
+  hosts:
+    - host: dev.kartops.local
+      paths:
+        - path: /kartops/products
+          pathType: Prefix
+          service: product-service
+          port: 8081
+
+        - path: /kartops/orders
+          pathType: Prefix
+          service: order-service
+          port: 8082
