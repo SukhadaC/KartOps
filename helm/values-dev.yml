@@ -24,15 +24,16 @@ order:
         cpu: 300m
         memory: 256Mi
 
+ingress:
   hosts:
     - host: dev.kartops.local
       paths:
-        - path: /kartops/products
-          pathType: Prefix
-          service: product-service
-          port: 8081
+      - path: /kartops/products
+        pathType: Prefix
+        service: product-service
+        port: 8081
 
-        - path: /kartops/orders
-          pathType: Prefix
-          service: order-service
-          port: 8082
+      - path: /kartops/orders
+        pathType: Prefix
+        service: order-service
+      port: 8082
