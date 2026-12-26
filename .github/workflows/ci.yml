@@ -238,7 +238,7 @@ jobs:
       - build-order
 
     if: |
-      github.event_name='push' &&
+      github.event_name =='push' &&
       github.ref == 'refs/heads/develop' &&
       needs.changes.result == 'success' &&
       needs.build-product.result == 'success' &&
