@@ -23,7 +23,7 @@ jobs:
 
   changes:
     name: Detect changed services
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux ,x64]
 
     outputs:
       product: ${{ steps.filter.outputs.product }}
@@ -55,7 +55,7 @@ jobs:
     name: Test Product Service
     needs: changes
     if: needs.changes.outputs.product == 'true'
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux ,x64]
 
     steps:
       - name: Checkout repository
@@ -88,7 +88,7 @@ jobs:
     name: Test Order Service
     needs: changes
     if: needs.changes.outputs.order == 'true'
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux ,x64]
 
     steps:
       - name: Checkout repository
@@ -121,7 +121,7 @@ jobs:
     name: Build, Scan and Push Product Image
     needs: [changes, test-product]
     if: needs.changes.outputs.product == 'true' && needs.test-product.result == 'success'
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux ,x64]
 
     steps:
       - name: Checkout repository
@@ -175,7 +175,7 @@ jobs:
     name: Build, Scan and Push Order Image
     needs: [changes, test-order]
     if: needs.changes.outputs.order == 'true' && needs.test-order.result == 'success'
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux ,x64]
 
     steps:
       - name: Checkout repository
@@ -220,5 +220,40 @@ jobs:
       - name: Push Order image
         if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: docker push "$IMAGE_NAME:$IMAGE_TAG"
+
+
+
+  # --------------------------------------------------
+  # 6. Deploy to Environments
+  # --------------------------------------------------
+
+
+  deploy-dev:
+
+    name: Deploy to Dev
+
+    needs:
+      - changes
+      - build-product
+      - build-order
+
+    if: |
+      github.event_name='push' &&
+      github.ref == 'refs/heads/develop' &&
+      needs.changes.result == 'success' &&
+      needs.build-product.result == 'success' &&
+      needs.build-order.result == 'success' 
+
+    uses: .github/workflows/commonDeployment.yml
+
+    with:
+      environment: kartops-dev
+      namespace: kartops-dev
+      values_file: helm/values-dev.yml
+      image_tag: ${{ github.sha }}
+
+
+
+
 
 
