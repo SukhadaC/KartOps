@@ -57,7 +57,7 @@ jobs:
           SHORT_SHA="${IMAGE_TAG:0:7}"
           
           
-          kubectl upgrade --install kartops ./helm \
+          helm upgrade --install kartops ./helm \
           --namespace "$NAMESPACE" \
           --create-namespace \
           -f "$VALUES_FILE" \
