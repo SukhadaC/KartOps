@@ -252,6 +252,30 @@ jobs:
 
 
 
+  deploy-staging:
+    name: Deploy to staging
+    needs:
+      - changes
+      - build-product
+      - build-order
+
+    if: |
+      github.event_name =='push' &&
+      github.ref == 'refs/heads/master' &&
+      needs.changes.result == 'success' &&
+      needs.build-product.result == 'success' &&
+      needs.build-order.result == 'success' 
+
+    uses: ./.github/workflows/commonDeployment.yml
+    with:
+      environment: kartops-staging
+      namespace: kartops-staging
+      values_file: helm/values-staging.yml
+      image_tag: ${{ github.sha }}
+
+
+
+
 
 
 
