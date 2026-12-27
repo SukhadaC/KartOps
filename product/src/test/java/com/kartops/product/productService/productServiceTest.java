@@ -19,7 +19,7 @@ public class productServiceTest {
     {
         List<Product>products=productService.getAllProducts();
 
-        assertEquals(3,products.size());
+        assertEquals(4,products.size());
     }
 
     @Test
