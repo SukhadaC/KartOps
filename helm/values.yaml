@@ -2,7 +2,7 @@ product:
   replicaCount: 2
 
   image:
-    repository: registry.gitlab.com/sukhadac/kartops/product
+    repository: ghcr.io/sukhadac/kartops-product-service
     tag: ""
     pullPolicy: IfNotPresent
 
@@ -36,7 +36,7 @@ order:
   replicaCount: 2
 
   image:
-    repository: registry.gitlab.com/sukhadac/kartops/order
+    repository: ghcr.io/sukhadac/kartops-order-service
     tag: ""
     pullPolicy: IfNotPresent
 
@@ -69,7 +69,8 @@ order:
     limits:
       cpu: 500m
       memory: 512Mi
-imagePullSecrets: []
+imagePullSecrets:
+  - name: ghcr-pull-secret
 
 ingress:
   enabled: true
