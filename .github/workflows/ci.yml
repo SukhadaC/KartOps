@@ -227,6 +227,7 @@ jobs:
   # 6. Deploy to Environments
   # --------------------------------------------------
 
+# Deploying to Dev Environment
 
   deploy-dev:
     name: Deploy to Dev
@@ -251,7 +252,7 @@ jobs:
       image_tag: ${{ github.sha }}
 
 
-
+#Deploy to Staging
   deploy-staging:
     name: Deploy to staging
     needs:
@@ -272,6 +273,25 @@ jobs:
       namespace: kartops-staging
       values_file: helm/values-staging.yml
       image_tag: ${{ github.sha }}
+
+#Deploying to Prod
+
+  deploy-prod:
+    name: Deploy to Production
+    needs:
+      - changes
+      - build-product
+      - build-order
+      - deploy-staging
+
+    uses:
+    uses: ./.github/workflows/commonDeployment.yml
+    with:
+      environment: kartops-prod
+      namespace: kartops-prod
+      values_file: helm/values-prod.yml
+      image_tag: ${{ github.sha }}
+
 
 
 
