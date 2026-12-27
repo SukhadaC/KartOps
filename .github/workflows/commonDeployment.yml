@@ -63,6 +63,7 @@ jobs:
           -f "$VALUES_FILE" \
           --set-string product.image.tag="$SHORT_SHA" \
           --set-string order.image.tag="$SHORT_SHA" \
+          --rollback-on-failure \
           --wait \
           --timeout 5m
           

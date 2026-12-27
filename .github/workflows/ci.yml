@@ -156,7 +156,7 @@ jobs:
 #            "$IMAGE_NAME:$IMAGE_TAG"
 
       - name: Login to GitHub Container Registry
-        if: github.event_name == 'push' && ( github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/feature/cd-half' )
+        if: github.event_name == 'push' && ( github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/develop' )
         run: |
           echo "$GITHUB_TOKEN" | docker login ghcr.io \
             -u "$GITHUB_ACTOR" --password-stdin
@@ -164,7 +164,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push Product image
-        if: github.event_name == 'push' && ( github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/feature/cd-half' )
+        if: github.event_name == 'push' && ( github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/develop' )
         run: docker push "$IMAGE_NAME:$IMAGE_TAG"
 
   # --------------------------------------------------
@@ -210,7 +210,7 @@ jobs:
 #            "$IMAGE_NAME:$IMAGE_TAG"
 
       - name: Login to GitHub Container Registry
-        if: github.event_name == 'push' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/feature/cd-half' )
+        if: github.event_name == 'push' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/develop' )
         run: |
           echo "$GITHUB_TOKEN" | docker login ghcr.io \
             -u "$GITHUB_ACTOR" --password-stdin
@@ -218,7 +218,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push Order image
-        if: github.event_name == 'push' && ( github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/feature/cd-half' )
+        if: github.event_name == 'push' && ( github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/develop' )
         run: docker push "$IMAGE_NAME:$IMAGE_TAG"
 
 
@@ -237,7 +237,7 @@ jobs:
 
     if: |
       github.event_name =='push' &&
-      github.ref == 'refs/heads/feature/cd-half' &&
+      github.ref == 'refs/heads/develop' &&
       needs.changes.result == 'success' &&
       needs.build-product.result == 'success' &&
       needs.build-order.result == 'success' 
