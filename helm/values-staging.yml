@@ -12,7 +12,7 @@ product:
         memory: 256Mi
 
 order:
-  replicaCount: 1
+  replicaCount: 2
   image:
     pullPolicy: IfNotPresent
 
