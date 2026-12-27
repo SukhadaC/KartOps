@@ -284,7 +284,7 @@ jobs:
       - build-order
       - deploy-staging
 
-    uses:
+
     uses: ./.github/workflows/commonDeployment.yml
     with:
       environment: kartops-prod
