@@ -1,0 +1,39 @@
+product:
+  replicaCount: 2
+  image:
+    pullPolicy: IfNotPresent
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+
+order:
+  replicaCount: 1
+  image:
+    pullPolicy: IfNotPresent
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+
+ingress:
+  hosts:
+    - host: staging.kartops.local
+      paths:
+        - path: /kartops/products
+          pathType: Prefix
+          service: product-service
+          port: 8081
+
+        - path: /kartops/orders
+          pathType: Prefix
+          service: order-service
+          port: 8082

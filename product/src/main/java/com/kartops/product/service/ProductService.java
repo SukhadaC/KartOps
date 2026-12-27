@@ -16,7 +16,8 @@ public class ProductService {
     private final List<Product> productList=List.of(
             new Product(1,"Keyboard",1500.0),
             new Product(2,"Mouse",800.0),
-            new Product(3,"Monitor",12000));
+            new Product(3,"Monitor",12000),
+            new Product(4,"Laptop",70000));
 
 
 
