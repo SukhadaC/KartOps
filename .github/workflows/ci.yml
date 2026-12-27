@@ -237,7 +237,7 @@ jobs:
 
     if: |
       github.event_name =='push' &&
-      github.ref == 'refs/head/feature/cd-half'
+      github.ref == 'refs/heads/feature/cd-half'
       needs.changes.result == 'success' &&
       needs.build-product.result == 'success' &&
       needs.build-order.result == 'success' 
