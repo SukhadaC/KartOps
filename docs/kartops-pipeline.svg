@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+<marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="ahC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0891B2"/></marker>
+<marker id="ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/><text x="40" y="32" font-size="22" font-weight="bold" fill="#1f2937" text-anchor="start">KartOps: CI/CD pipeline</text>
+<text x="1560" y="32" font-size="14" font-weight="normal" fill="#6b7280" text-anchor="end">GitHub Actions · ghcr.io · Helm · Minikube</text>
+<rect x="350" y="54" width="670" height="30" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="685" y="74" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">CI · GitHub-hosted runner (ubuntu-latest)</text>
+<rect x="1030" y="54" width="490" height="30" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1275" y="74" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">CD · self-hosted runner on the minikube server</text>
+<rect x="340" y="96" width="1200" height="210" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="356" y="118" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="start">product-service</text>
+<rect x="350" y="124" width="150" height="124" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="425" y="242" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">job: test</text>
+<rect x="520" y="124" width="490" height="124" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="765" y="242" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">job: image (one runner VM)</text>
+<rect x="1030" y="124" width="490" height="124" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1190" y="242" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">job: deploy</text>
+<rect x="360" y="130" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="425.0" y="160" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Test</text>
+<text x="425.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">mvn test</text>
+<text x="425.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">JUnit report</text>
+<path d="M490,180 H528" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="530" y="130" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="595.0" y="160" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Build Image</text>
+<text x="595.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">docker build</text>
+<text x="595.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">tag = commit SHA</text>
+<path d="M660,180 H698" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="700" y="130" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="765.0" y="160" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Scan</text>
+<text x="765.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">Trivy</text>
+<text x="765.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">fail on CRITICAL</text>
+<path d="M830,180 H868" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="870" y="130" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="935.0" y="160" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Push Image</text>
+<text x="935.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">to ghcr.io</text>
+<text x="935.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">main branch only</text>
+<path d="M1000,180 H1038" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1040" y="130" width="130" height="100" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1105.0" y="160" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">Deploy dev</text>
+<text x="1105.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">helm upgrade</text>
+<text x="1105.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">--install --atomic</text>
+<path d="M1170,180 H1208" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1210" y="130" width="130" height="100" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1275.0" y="160" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">Deploy staging</text>
+<text x="1275.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">helm upgrade</text>
+<text x="1275.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">--install --atomic</text>
+<path d="M1340,180 H1378" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1380" y="130" width="130" height="100" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1445.0" y="160" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">Deploy prod</text>
+<text x="1445.0" y="186" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">helm upgrade</text>
+<text x="1445.0" y="205" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">--install --atomic</text>
+<path d="M425,248 V261" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#ahR)"/>
+<rect x="350" y="262" width="150" height="26" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="425" y="280" font-size="12" font-weight="normal" fill="#991B1B" text-anchor="middle">failure stops the run</text>
+<path d="M765,248 V261" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#ahR)"/>
+<rect x="690" y="262" width="150" height="26" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="765" y="280" font-size="12" font-weight="normal" fill="#991B1B" text-anchor="middle">CRITICAL found: stop</text>
+<rect x="340" y="434" width="1200" height="210" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="356" y="456" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="start">order-service</text>
+<rect x="350" y="462" width="150" height="124" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="425" y="580" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">job: test</text>
+<rect x="520" y="462" width="490" height="124" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="765" y="580" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">job: image (one runner VM)</text>
+<rect x="1030" y="462" width="490" height="124" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1190" y="580" font-size="11" font-weight="normal" fill="#6b7280" text-anchor="middle">job: deploy</text>
+<rect x="360" y="468" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="425.0" y="498" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Test</text>
+<text x="425.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">mvn test</text>
+<text x="425.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">JUnit report</text>
+<path d="M490,518 H528" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="530" y="468" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="595.0" y="498" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Build Image</text>
+<text x="595.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">docker build</text>
+<text x="595.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">tag = commit SHA</text>
+<path d="M660,518 H698" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="700" y="468" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="765.0" y="498" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Scan</text>
+<text x="765.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">Trivy</text>
+<text x="765.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">fail on CRITICAL</text>
+<path d="M830,518 H868" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="870" y="468" width="130" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="935.0" y="498" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Push Image</text>
+<text x="935.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">to ghcr.io</text>
+<text x="935.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">main branch only</text>
+<path d="M1000,518 H1038" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1040" y="468" width="130" height="100" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1105.0" y="498" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">Deploy dev</text>
+<text x="1105.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">helm upgrade</text>
+<text x="1105.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">--install --atomic</text>
+<path d="M1170,518 H1208" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1210" y="468" width="130" height="100" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1275.0" y="498" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">Deploy staging</text>
+<text x="1275.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">helm upgrade</text>
+<text x="1275.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">--install --atomic</text>
+<path d="M1340,518 H1378" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1380" y="468" width="130" height="100" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+<text x="1445.0" y="498" font-size="14" font-weight="bold" fill="#155E75" text-anchor="middle">Deploy prod</text>
+<text x="1445.0" y="524" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">helm upgrade</text>
+<text x="1445.0" y="543" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">--install --atomic</text>
+<path d="M425,586 V599" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#ahR)"/>
+<rect x="350" y="600" width="150" height="26" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="425" y="618" font-size="12" font-weight="normal" fill="#991B1B" text-anchor="middle">failure stops the run</text>
+<path d="M765,586 V599" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#ahR)"/>
+<rect x="690" y="600" width="150" height="26" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="765" y="618" font-size="12" font-weight="normal" fill="#991B1B" text-anchor="middle">CRITICAL found: stop</text>
+<rect x="40" y="150" width="270" height="80" rx="10" fill="#F8FAFC" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="175" y="180" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Trigger</text>
+<text x="175" y="198" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="middle">push to main, or</text>
+<text x="175" y="216" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="middle">pull request</text>
+<path d="M175,230 V308" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="310" width="270" height="120" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+<text x="175" y="336" font-size="14" font-weight="bold" fill="#713F12" text-anchor="middle">Detect Change</text>
+<text x="175" y="354" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="middle">paths filter</text>
+<text x="58" y="376" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">product-service/**  →  product</text>
+<text x="58" y="395" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">order-service/**  →  order</text>
+<text x="58" y="414" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">.github/workflows  →  both</text>
+<path d="M310,370 H325 V180 H358" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M310,370 H325 V518 H358" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="466" width="270" height="174" rx="10" fill="#F8FAFC" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="490" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="start">How to read it</text>
+<text x="56" y="512" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">• Pull request: test, build and</text>
+<text x="56" y="531" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">  scan only. Nothing is published.</text>
+<text x="56" y="550" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">• Push to main: also push the</text>
+<text x="56" y="569" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">  image, then deploy.</text>
+<text x="56" y="588" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">• Any failed step stops the run.</text>
+<text x="56" y="607" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">• helm --atomic rolls back a bad</text>
+<text x="56" y="626" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">  deploy automatically.</text>
+<rect x="640" y="330" width="360" height="80" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+<text x="820" y="352" font-size="14" font-weight="bold" fill="#5B21B6" text-anchor="middle">GitHub Container Registry</text>
+<text x="820" y="371" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">ghcr.io/&lt;user&gt;/kartops/product-service:&lt;sha&gt;</text>
+<text x="820" y="390" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">ghcr.io/&lt;user&gt;/kartops/order-service:&lt;sha&gt;</text>
+<rect x="1030" y="324" width="490" height="96" rx="12" fill="#FAFAFA" stroke="#64748B" stroke-width="2"/>
+<text x="1045" y="344" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="start">Minikube cluster: one namespace per environment</text>
+<rect x="1040" y="356" width="130" height="52" rx="10" fill="#ffffff" stroke="#15803D" stroke-width="2"/>
+<text x="1105.0" y="387" font-size="14" font-weight="bold" fill="#15803D" text-anchor="middle">dev</text>
+<rect x="1210" y="356" width="130" height="52" rx="10" fill="#ffffff" stroke="#B45309" stroke-width="2"/>
+<text x="1275.0" y="387" font-size="14" font-weight="bold" fill="#B45309" text-anchor="middle">staging</text>
+<rect x="1380" y="356" width="130" height="52" rx="10" fill="#ffffff" stroke="#B91C1C" stroke-width="2"/>
+<text x="1445.0" y="387" font-size="14" font-weight="bold" fill="#B91C1C" text-anchor="middle">prod</text>
+<path d="M935,230 V328" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M935,468 V412" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<text x="945" y="292" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">push</text>
+<text x="945" y="452" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">push</text>
+<path d="M1105,230 V322" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<path d="M1105,468 V422" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<path d="M1275,230 V322" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<path d="M1275,468 V422" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<path d="M1445,230 V322" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<path d="M1445,468 V422" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<path d="M1000,370 H1028" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ahB)"/>
+<text x="1014" y="362" font-size="11" font-weight="normal" fill="#2563EB" text-anchor="middle">pull</text>
+<path d="M40,676 H80" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ah)"/>
+<text x="88" y="680" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">step order</text>
+<path d="M200,676 H240" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ahB)"/>
+<text x="248" y="680" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">image pull by the cluster</text>
+<path d="M450,676 H490" fill="none" stroke="#0891B2" stroke-width="2" marker-end="url(#ahC)"/>
+<text x="498" y="680" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">helm deploy into a namespace</text>
+<path d="M730,676 H770" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#ahR)"/>
+<text x="778" y="680" font-size="12" font-weight="normal" fill="#6b7280" text-anchor="start">failure exit</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5MTgwN2M1NS03ZDMwLTQ5YTctOGYwYy03MmNjODY0OTdiMTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCoTNHVUTcNKyB3k6gev8MMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMzUwNWYzNC1kMmE5LTQxMzgtYjMyMi1iNTI4YzgwZTY2ZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNou+Dp8ChkJP776hY/9RI9TQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxv2spdX7AytqLV/csBz7XcB4f7OEHn31+0jnzof6YzKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAhl9c4A9vsHQY0SvD+Nn8AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC6FWsC/qrdMvXtzRrQGOhOF7sNho0UUtKPNcRTRxvtfZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUhjZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjkxODA3YzU1LTdkMzAtNDlhNy04ZjBjLTcyY2M4NjQ5N2IxMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA1OGYxZTVjLTcwNTEtNGZhNy1hYTZiLTI1MmZhYTdmMzNkMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDG/ayl1fsDK2otX9ywHPtdwHh/s4QeffX7SOfOh/pjMqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggzFC3E7VJpuINTnQaur1fS7yFsOjzbyI1RL0iC3oKNNGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggT3vaukp55B5tEc80AeltWx9qRhGsLLyMSoY+iAb87RJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQL3tx3aQQRtzPEjPTHK4Y4qNSphvW3heY8xQ1KWz1VFkEcSOOVAG9GLHOBUHUACyDprlmIzCzjceZasI2wccnuE=</c2pa:manifest></metadata></svg>
