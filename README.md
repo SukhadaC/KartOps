@@ -65,7 +65,7 @@ Illustrative response (the exact fields come from the code):
 
 ## CI/CD
 
-![KartOps CI/CD pipeline](docs/kartops-pipeline.png)
+![KartOps CI/CD pipeline](docs/kartops-pipeline.svg)
 
 Pipelines are defined with **GitHub Actions** in `.github/workflows/`:
 
